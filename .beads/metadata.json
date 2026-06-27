@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "rhythm_app",
+  "project_id": "dafa0cfa-562e-44cd-99fb-4e49a4fa2dd3"
+}
