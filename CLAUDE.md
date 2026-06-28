@@ -3,6 +3,11 @@
 > This file is the knowledge base for the project. Read it fully before doing anything.
 > It captures every decision already made so you don't relitigate them. The companion
 > file `rhythm-app.jsx` is the single source of truth for the UI and logic.
+>
+> **Read `PHILOSOPHY.md` too — it is the *why* and the bright lines.** This file says
+> *how* to build; `PHILOSOPHY.md` says *what the app is for* and what it must never become
+> (e.g. it is a time/procrastination coach, NOT a psychologist). When `how` and `why`
+> conflict, `why` wins. Check every feature against `PHILOSOPHY.md` before building it.
 
 ---
 
@@ -36,7 +41,13 @@ project, then (second pass) make it an installable **PWA** for iPhone via Add to
 - Fonts: Space Grotesk / IBM Plex Sans / IBM Plex Mono via Google Fonts `@import` in the CSS.
   Fine for v1. Bundle locally only when doing true-offline PWA.
 - State: React `useState` only. No Redux/Zustand.
-- **No backend, no auth, no database, no tracking.** Data is local and per-device.
+- **Local-first by default; backend allowed only where accountability needs it.** As of
+  2026-06-28 the app is pivoting toward an accountability platform (see PHILOSOPHY.md
+  "Direction (2026-06-28)"). A server/accounts may exist for commitment/stakes and sync —
+  but **never for analytics or tracking**, and the crown-jewel data (mood / "feeling low" /
+  notes) stays **on-device or end-to-end encrypted**. Anything that doesn't need the server
+  stays local. **On-device rules before AI** (the `pickNudge`/`heroPhase`/`dayScore` pattern);
+  an LLM only for the language layer, and it may *propose* never *silently execute* penalties.
 
 ---
 
@@ -138,7 +149,10 @@ Meaning: amber = peak/focus energy, sage = recovery/calm, clay = depletion/warni
 
 ## 10. Guardrails for you (Claude Code)
 
-- Don't add a backend, analytics, tracking, or user accounts.
+- Never add analytics or tracking. A backend/accounts is now allowed **only** where an
+  accountability feature needs it (see §3 and PHILOSOPHY.md "Direction (2026-06-28)") —
+  local-first stays the default, and crown-jewel data (mood/"feeling low"/notes) stays
+  on-device or E2E-encrypted. Don't add server/accounts speculatively.
 - Don't swap the inline-CSS approach for Tailwind or a CSS-in-JS library.
 - Don't change the storage keys or data shapes in §4.
 - Don't alter or soften the Coach "feeling low" wellbeing branch.
@@ -151,12 +165,28 @@ Meaning: amber = peak/focus energy, sage = recovery/calm, clay = depletion/warni
 
 ## 11. Future / not in this build (context only)
 
-- An AI-powered adaptive Coach probe (free-text → classify → pull from a *vetted* resource
-  library so nothing is hallucinated). Empathic probing can be model-driven; resource titles
-  must not be.
-- Engagement nudges: do these via iOS Shortcuts/Focus + a calendar `.ics`, not constant
-  in-app pings (which would fragment the deep-work blocks the app exists to protect). Native
-  push only if a Capacitor wrapper is added later.
+Direction set 2026-06-28 (accountability pivot — see PHILOSOPHY.md "Direction (2026-06-28)").
+Tracked as beads epics: `k4o` editable schedule · `pav` accountability signal · `vtm` timely
+check-ins · `qbo` user-defined reminders · `l3b` commitment stakes.
+
+- **Editable schedule (`k4o`)** — the hardcoded §6 schedule becomes a default *seed* with a
+  per-user override (local-first; `rhythm:schedule` key). Foundational: the day must be the
+  user's before adherence/stakes mean anything.
+- **Accountability + timely check-ins (`pav`, `vtm`)** — deepen the self-report *confirmation*
+  loop (which blocks happened); **no surveillance** (no calendar/location/device tracking).
+- **On-device rules before AI.** Escalation matrices, persona routing, nudge selection are
+  *rules* (the `pickNudge`/`heroPhase`/`dayScore` pattern) and run on-device. An LLM is only
+  for the **language** layer — the adaptive Coach probe (free-text → classify → *vetted*
+  resource; empathic phrasing may be model-driven, **resource titles must not be**). Penalty
+  *decisions* stay rule-bounded; an LLM may propose/explain, never silently execute.
+- **Reminders / notifications (`qbo`)** — user-defined, never constant pings, never fragment
+  the deep block. Channel options: iOS Shortcuts/Focus + a calendar `.ics`, or web-push /
+  native push once wrapped.
+- **PWA → native (Capacitor) fork.** Push notifications, on-device LLM, and deeper device
+  integration all converge on this one decision — make it when a real need first requires it.
+- **Commitment stakes (`l3b`)** — gated on an explicit philosophy decision. Forfeit goes to a
+  charity/anti-charity, **never the developer**; compassion override is mandatory (see
+  PHILOSOPHY.md). Needs backend + accounts + payments + a breach-verification model.
 
 
 <!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:6cd5cc61 -->

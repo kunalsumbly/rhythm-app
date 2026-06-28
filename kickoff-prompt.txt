@@ -1,0 +1,11 @@
+Read CLAUDE.md fully — it's the spec and the context for this project.
+
+Then do build steps 1–7 from section 8:
+- scaffold a Vite + React app in this folder
+- install lucide-react
+- move rhythm-app.jsx into src/App.jsx
+- create src/storage.js (the localStorage shim in section 7) and import it first in src/main.jsx
+- lift the hardcoded greeting name into a USER_NAME constant
+- get `npm run dev` running with no errors, then show me the folder structure, the commands you ran, and the dev URL.
+
+Do NOT do the PWA step (step 8) yet. Don't add anything beyond lucide-react.
